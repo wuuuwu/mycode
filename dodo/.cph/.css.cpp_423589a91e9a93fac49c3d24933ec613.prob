@@ -1,0 +1,1 @@
+{"name":"Local: css","url":"d:\\code\\dodo\\css.cpp","tests":[{"id":1747985948917,"input":"1 1 7\n7 5 6\n9 6 1\n6 1 6\n4 1 5\n1 5 1","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\dodo\\css.cpp","group":"local","local":true}

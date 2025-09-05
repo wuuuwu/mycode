@@ -1,0 +1,1 @@
+{"name":"Local: bm","url":"d:\\code\\ACMT\\21\\bm.cpp","tests":[{"id":1737445461321,"input":"5\nabc\naaaa\nabc\nabcc\n12345","output":"4"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\ACMT\\21\\bm.cpp","group":"local","local":true}

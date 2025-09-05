@@ -1,0 +1,1 @@
+{"name":"Local: as","url":"d:\\code\\CODEFORCE\\2\\as.cpp","tests":[{"id":1740670166923,"input":"9\n0\n5\n15\n16\n17\n42\n1337\n17101997\n998244353\n","output":"1\n3\n4\n5\n6\n9\n270\n3420402\n199648872\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\CODEFORCE\\2\\as.cpp","group":"local","local":true}

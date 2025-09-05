@@ -1,0 +1,1 @@
+{"name":"Local: f","url":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\树论基础+LCA\\f.cpp","tests":[{"id":1752133045434,"input":"6 4\n1 2\n2 3\n2 4\n4 5\n5 6\n4 5 6\n6 3 1\n2 4 4\n6 6 6","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\树论基础+LCA\\f.cpp","group":"local","local":true}

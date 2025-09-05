@@ -1,0 +1,721 @@
+【描述】
+输入10个整数存入文本文件example.txt中，文件每行存放5个整数，每行整数之间用一个空格间隔。行末不能有多余的空格。
+【输入】
+输入10个整数。
+【输出】
+生成文件example.txt，里面存放输入的10个整数。
+不需要在屏幕上显示整数。
+【输入示例】
+1 2 3 4 5 6 7 8 9 10
+【输出示例】
+生成文件example.txt，其中内容：
+1 2 3 4
+6 7 8 9 10
+【来源】
+《程序设计基础——以C++为例》第8章实验1。
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nums(10);
+    for (int i = 0; i < 10; ++i) {
+        cin >> nums[i];
+    }
+
+    ofstream file("example.txt");
+    if (!file) {
+        cerr << "无法打开文件" << endl;
+        return 1;
+    }
+
+    for (int i = 0; i < 10; i += 5) {
+        for (int j = i; j < i + 5; ++j) {
+            file << nums[j];
+            if (j < i + 4) {
+                file << " ";
+            }
+        }
+        file << endl;
+    }
+
+    file.close();
+    return 0;
+}
+【描述】
+将一个明文文件plaintext.txt中的内容，按照一定的方法，对每个字符加密后存放到另一个密文文件ciphertext.txt中。
+【输入】
+文件plaintext.txt。（该文件已经存在，无需自己创建）
+注意：本地调试程序时，则要求自己预先建立好plaintext.txt文件。在Windows下，可以使用记事本。
+【输出】
+生成文件ciphertext.txt，里面存放加密后的信息。
+不需要在屏幕上显示信息。
+【输入示例】
+文件plaintext.txt，假定其中内容如下：
+Welcome to C++!
+【输出示例】
+生成文件ciphertext.txt，加密后的内容如下：
+Ygneqog"vq"E--#
+【提示】
+这里采用一种简单的加密方法，将每个字符的编码加2。
+【来源】
+《程序设计基础——以C++为例》第8章实验2。（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream inFile("plaintext.txt");
+    if (!inFile) {
+        cerr << "无法打开明文文件" << endl;
+        return 1;
+    }
+    ofstream outFile("ciphertext.txt");
+    if (!outFile) {
+        cerr << "无法打开密文文件" << endl;
+        inFile.close();
+        return 1;
+    }
+    char ch;
+    while (inFile.get(ch)) {
+        ch += 2;
+        outFile.put(ch);
+    }
+    inFile.close();
+    outFile.close();
+    return 0;
+}
+【描述】
+声明并实现一个Student类，表示学生信息。Student类包括：
+int类型的私有数据成员num，表示学号。
+string类型的私有数据成员name，表示姓名。
+int类型的私有数据成员score，表示成绩
+char类型的私有数据成员grade，表示等级。
+无参（默认）构造函数。
+有参构造函数，将学号、姓名、成绩和等级设置为给定的参数。
+访问器函数getNum、getName、getScore、getGrade，分别用于访问学号、姓名、成绩和等级。
+重载流提取运算符>>和流插入运算符<<。输入输出一个Student对象
+输入若干个学生的信息（学号、姓名和成绩），学号为0时，输入结束，根据成绩计算出对应等级。假设90分以上的成绩属于A级；80～89分、70～79分、60～69分的成绩分别属于B、C、D级；60分以下属于E级。创建Student对象，将它们写入文本文件student.txt中。
+【输入】
+输入若干个学生的信息。
+每行一个学生信息，学号、姓名和成绩之间以空格间隔。
+学号为0时，输入结束。
+【输出】
+文件student.txt。
+不需要在屏幕上显示信息。
+【输入示例】
+100101 ZhangSan 78
+100102 LiSi 67
+100103 WangWu 83
+100104 LiuLiu 45
+100105 QianQi 93
+0
+【输出示例】
+生成文件student.txt，其中内容：
+100101 ZhangSan 78 C
+100102 LiSi 67 D
+100103 WangWu 83 B
+100104 LiuLiu 45 E
+100105 QianQi 93 A
+【来源】
+《程序设计基础——以C++为例》第8章实验3。（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <string>
+
+class Student {
+private:
+    int num;
+    std::string name;
+    int score;
+    char grade;
+public:
+    // 无参构造函数
+    Student() : num(0), name(""), score(0), grade('E') {}
+    // 有参构造函数
+    Student(int n, const std::string& na, int s) : num(n), name(na), score(s) {
+        if (s >= 90) {
+            grade = 'A';
+        } else if (s >= 80) {
+            grade = 'B';
+        } else if (s >= 70) {
+            grade = 'C';
+        } else if (s >= 60) {
+            grade = 'D';
+        } else {
+            grade = 'E';
+        }
+    }
+    // 访问器函数
+    int getNum() const { return num; }
+    std::string getName() const { return name; }
+    int getScore() const { return score; }
+    char getGrade() const { return grade; }
+    // 重载提取运算符
+    friend std::istream& operator>>(std::istream& is, Student& s) {
+        is >> s.num >> s.name >> s.score;
+        if (s.score >= 90) {
+            s.grade = 'A';
+        } else if (s.score >= 80) {
+            s.grade = 'B';
+        } else if (s.score >= 70) {
+            s.grade = 'C';
+        } else if (s.score >= 60) {
+            s.grade = 'D';
+        } else {
+            s.grade = 'E';
+        }
+        return is;
+    }
+    // 重载流插入运算符
+    friend std::ostream& operator<<(std::ostream& os, const Student& s) {
+        os << s.num << " " << s.name << " " << s.score << " " << s.grade;
+        return os;
+    }
+};
+
+int main() {
+    std::ofstream outFile("student.txt");
+    if (!outFile) {
+        std::cerr << "无法打开文件" << std::endl;
+        return 1;
+    }
+    Student s;
+    while (true) {
+        std::cin >> s;
+        if (s.getNum() == 0) {
+            break;
+        }
+        outFile << s << std::endl;
+    }
+    outFile.close();
+    return 0;
+}
+【描述】
+声明并实现了一个Rectangle类，表示矩形。Rectangle类包括：
+double类型的私有数据成员width和height，表示矩形的宽和高。
+带默认参数的构造函数，将矩形的宽和高设置为给定的参数。宽和高的默认参数值为1。
+更改器函数setWidth和setHeight，分别用于修改矩形的宽和高。
+访问器函数getWidth和getHeight，分别用于访问矩形的宽和高。
+成员函数computeArea，返回矩形的面积。
+成员函数computePerimeter，返回矩形的周长。
+创建5个Rectangle对象（每个Rectangle对象的宽和高分别为1、2、3、4、5）并将它们写入二进制文件object.dat中。修改第3个对象的宽为10、高为3.5，再把修改后的该对象写回文件原位置。
+【输入】
+没有输入。
+【输出】
+生成文件object.dat
+不需要在屏幕上显示信息。
+【来源】
+《程序设计基础——以C++为例》第8章实验4。（10分）
+我的答案：
+#include <fstream>
+using namespace std;
+
+class Rectangle {
+private:
+    double width;
+    double height;
+public:
+    Rectangle(double w = 1.0, double h = 1.0) : width(w), height(h) {}
+    void setWidth(double w) { width = w; }
+    void setHeight(double h) { height = h; }
+    double getWidth() const { return width; }
+    double getHeight() const { return height; }
+    double computeArea() const { return width * height; }
+    double computePerimeter() const { return 2 * (width + height); }
+};
+
+int main() {
+    // 创建5个Rectangle对象，宽高分别为1到5
+    Rectangle rects[5] = {
+        Rectangle(1.0, 1.0),
+        Rectangle(2.0, 2.0),
+        Rectangle(3.0, 3.0), // 添加逗号
+        Rectangle(4.0, 4.0),
+        Rectangle(5.0, 5.0)
+    };
+
+    // 写入二进制文件
+    ofstream outFile("object.dat", ios::binary);
+    for (const auto& rect : rects) {
+        outFile.write(reinterpret_cast<const char*>(&rect), sizeof(Rectangle));
+    }
+    outFile.close();
+
+    // 修改第三个对象
+    Rectangle modifiedRect(10.0, 3.5);
+    fstream file("object.dat", ios::in | ios::out | ios::binary);
+    if (file) {
+        file.seekp(2 * sizeof(Rectangle), ios::beg);
+        file.write(reinterpret_cast<const char*>(&modifiedRect), sizeof(Rectangle));
+        file.close();
+    }
+
+    return 0;
+}
+【描述】
+需要计算一些学生的加权平均分。给定输入文件gpa.dat，文件中每个学生的信息都由两行内容组成。第一行是学生姓名，第二行是他几门课的成绩。下面是某个输入文件gpa.dat的内容：
+Zhang San
+3 2.8 4 3.9 3 3.1
+Li Si
+3 3.9 3 4.0 4 3.9
+Wang Wu
+2 4.0 3 3.6 4 3.8 1 2.8
+Liu Liu
+3 3.0 4 2.9 3 3.2 2 2.5
+例如，张三（Zhang San）同学：第一门课，学分3，成绩2.8；第二门课，学分4，成绩3.9；第三门课，学分3，成绩3.1。
+总平均分等于学分乘以成绩，加权平均分等于总平均分除以总学分数。加权平均分最低0.0，最高4.0。
+【输入】
+文件gpa.dat。（该文件已经存在，无需自己创建）
+注意：本地调试程序时，则要求自己预先建立好gpa.dat文件。在Windows下，可以使用记事本。
+【输出】
+在屏幕上显示每个学生的加权平均分以及加权平均分的最大和最小值。
+【输入示例】
+文件gpa.dat，注意：这里只给出了其中部分内容。
+Zhang San
+3 2.8 4 3.9 3 3.1
+Li Si
+3 3.9 3 4.0 4 3.9
+Wang Wu
+2 4.0 3 3.6 4 3.8 1 2.8
+Liu Liu
+3 3.0 4 2.9 3 3.2 2 2.5
+【输出示例】
+GPA for Zhang San = 3.33
+GPA for Li Si = 3.93
+GPA for Wang Wu = 3.68
+GPA for Liu Liu = 2.93
+max GPA = 3.93
+min GPA = 2.93
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <iomanip>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    ifstream inFile("gpa.dat");
+    if (!inFile) {
+        cerr << "无法打开文件gpa.dat" << endl;
+        return 1;
+    }
+
+    vector<string> names;
+    vector<double> gpas;
+    string nameLine;
+
+    while (getline(inFile, nameLine)) {
+        string gradeLine;
+        if (!getline(inFile, gradeLine)) {
+            break; // 处理成绩行缺失的情况
+        }
+
+        istringstream iss(gradeLine);
+        vector<double> scores;
+        double num;
+
+        while (iss >> num) {
+            scores.push_back(num);
+        }
+
+        double totalCredit = 0.0, totalGrade = 0.0;
+        for (size_t i = 0; i < scores.size(); i += 2) {
+            if (i + 1 >= scores.size()) break;
+            double credit = scores[i];
+            double grade = scores[i + 1];
+            totalCredit += credit;
+            totalGrade += credit * grade;
+        }
+
+        double gpa = 0.0;
+        if (totalCredit > 0) {
+            gpa = totalGrade / totalCredit;
+            gpa = max(0.0, min(4.0, gpa)); // 限制GPA范围
+        }
+
+        names.push_back(nameLine);
+        gpas.push_back(gpa);
+    }
+
+    // 输出每个学生的GPA
+    for (size_t i = 0; i < names.size(); ++i) {
+        cout << "GPA for " << names[i] << " = " 
+             << fixed << setprecision(2) << gpas[i] << endl;
+    }
+
+    // 计算并输出最大和最小GPA
+    if (!gpas.empty()) {
+        double maxGpa = *max_element(gpas.begin(), gpas.end());
+        double minGpa = *min_element(gpas.begin(), gpas.end());
+        cout << "max GPA = " << fixed << setprecision(2) << maxGpa << endl;
+        cout << "min GPA = " << fixed << setprecision(2) << minGpa << endl;
+    }
+
+    inFile.close();
+    return 0;
+}
+【描述】
+处理日志文件，日志文件的储存格式为“年/月/日 时:分:秒 用户名 操作”。
+日志文件有多条记录：
+2015/4/218:00:33 37c3b6b58c6ac3 LOGIN
+2015/4/218:15:35 11734e186f24fe4c LOGIN
+2015/4/218:34:57 9f3cf331d19a9f LOGIN
+2015/4/219:00:29 389bcca2159f5de7 LOGIN
+2015/4/219:08:29 c3bde693fdb3c3d LOGIN
+……
+可以下载日志文件：
+鼠标右键另存为
+【输入】
+日志文件log.txt。（该文件已经存在，无需自己创建）
+【输出】
+日志文件中活跃用户的数量。
+【输入示例】
+无
+【输出示例】
+123
+【提示】
+活跃用户指的是在日志文件中有过操作的用户，记得把重复出现的用户去掉。
+输出示例只是格式说明，并非正确答案。
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <unordered_set>
+#include <string>
+
+int main() {
+    std::ifstream inFile("log.txt");
+    if (!inFile) {
+        std::cerr << "无法打开日志文件" << std::endl;
+        return 1;
+    }
+    std::unordered_set<std::string> users;
+    std::string line;
+    while (std::getline(inFile, line)) {
+        std::istringstream iss(line);
+        std::string date, time, username, operation;
+        iss >> date >> time >> username >> operation;
+        users.insert(username);
+    }
+    inFile.close();
+    std::cout << users.size() << std::endl;
+    return 0;
+}
+【描述】
+处理日志文件，日志文件的储存格式为“年/月/日 时:分:秒 用户名 操作”。
+日志文件有多条记录：
+2015/4/218:00:33 37c3b6b58c6ac3 LOGIN
+2015/4/218:15:35 11734e186f24fe4c LOGIN
+2015/4/218:34:57 9f3cf331d19a9f LOGIN
+2015/4/219:00:29 389bcca2159f5de7 LOGIN
+2015/4/219:08:29 c3bde693fdb3c3d LOGIN
+……
+可以下载日志文件：
+鼠标右键另存为
+【输入】
+日志文件log.txt。（该文件已经存在，无需自己创建）
+【输出】
+生成文件times.txt，里面存放活跃用户的在线时长。
+不需要在屏幕上显示信息。
+【输入示例】
+无
+【输出示例】
+文件times.txt，注意：这里只给出了其中部分内容。
+37c3b6b58c6ac 31887052
+11734e186f24fe4c 2088931
+9f3cf331d19a9f 2147511
+389bcca2159f5de 71398643
+c3bde693fdb3c3d 1297166
+……
+【提示】
+活跃用户指的是在日志文件中有过操作的用户，记得把重复出现的用户去掉。
+在线时长单位为秒。为简单起见，日志文件中日期都为同一年的。
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <unordered_map>
+#include <ctime>
+#include <string>
+#include <iomanip>  // 补充头文件以支持 std::get_time
+
+// 将时间字符串转换为 time_t
+time_t str_to_time(const std::string& s) {
+    std::tm tm = {};  // 初始化 tm 结构体
+    std::istringstream iss(s);
+    iss >> std::get_time(&tm, "%Y/%m/%d %H:%M:%S");  // 正确使用 std::get_time
+    if (iss.fail()) {
+        std::cerr << "时间解析错误: " << s << std::endl;
+        return 0;
+    }
+    return std::mktime(&tm);  // 转换为 time_t（秒数）
+}
+
+int main() {
+    std::ifstream inFile("log.txt");
+    if (!inFile) {
+        std::cerr << "无法打开日志文件 log.txt" << std::endl;
+        return 1;
+    }
+
+    // 存储用户首次和末次操作时间（键：用户名，值：{首次时间, 末次时间}）
+    std::unordered_map<std::string, std::pair<time_t, time_t>> user_times;
+    std::string line;
+
+    while (std::getline(inFile, line)) {
+        std::istringstream iss(line);
+        std::string datetime, username, operation;
+        if (!(iss >> datetime >> username >> operation)) {
+            std::cerr << "日志格式错误: " << line << std::endl;
+            continue;  // 跳过格式错误的行
+        }
+
+        time_t t = str_to_time(datetime);
+        if (t == 0) continue;  // 时间解析失败时跳过
+
+        // 首次记录用户时初始化首次和末次时间，否则仅更新末次时间
+        if (user_times.find(username) == user_times.end()) {
+            user_times[username] = {t, t};
+        } else {
+            user_times[username].second = t;
+        }
+    }
+    inFile.close();
+
+    // 写入结果到 times.txt
+    std::ofstream outFile("times.txt");
+    if (!outFile) {
+        std::cerr << "无法打开输出文件 times.txt" << std::endl;
+        return 1;
+    }
+
+    for (const auto& [user, times] : user_times) {
+        time_t duration = times.second - times.first;
+        outFile << user << " " << duration << std::endl;
+    }
+    outFile.close();
+
+    return 0;
+}
+【描述】
+输入一篇英文文章，求出现次数前三名的字母，不区分大小写（即出现A也计入出现a的次数中），按照次数由大到小输出，如果出现次数一样，按字典顺序输出。其它字符不予考虑。
+附带说明：英文中，每个字母出现的频率是不一样的，在破译英文密码时，尤其是凯撒密码，统计每个字母出现的频率有着重要意义。
+可以下载英文文章：
+鼠标右键另存为
+【输入】
+英文文章news.txt。（文件有多行，该文件已经存在，无需自己创建）
+【输出】
+以如下格式：
+字母:出现次数
+显示出现次数前三名的字母和出现次数。
+【输入示例】
+英文文章news.txt。
+【输出示例】
+a:xxx
+b:xx
+c:xx
+【提示】
+输出示例只是格式说明，并非正确答案。
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <unordered_map>
+#include <vector>
+#include <algorithm>
+#include <cctype>
+
+// 定义一个结构体来存储字母及其出现次数
+struct LetterCount {
+    char letter;
+    int count;
+    LetterCount(char l, int c) : letter(l), count(c) {}
+};
+
+// 比较函数，用于对LetterCount结构体进行排序
+bool compare(const LetterCount& a, const LetterCount& b) {
+    if (a.count != b.count) {
+        return a.count > b.count;
+    }
+    return a.letter < b.letter;
+}
+
+int main() {
+    std::ifstream inFile("news.txt");
+    if (!inFile) {
+        std::cerr << "无法打开文件" << std::endl;
+        return 1;
+    }
+    std::unordered_map<char, int> letterCounts;
+    char ch;
+    while (inFile.get(ch)) {
+        if (std::isalpha(ch)) {  // 判断是否为字母
+            ch = std::tolower(ch);  // 转换为小写
+            letterCounts[ch]++;
+        }
+    }
+    inFile.close();
+
+    std::vector<LetterCount> letterVec;
+    for (const auto& p : letterCounts) {
+        letterVec.emplace_back(p.first, p.second);
+    }
+    std::sort(letterVec.begin(), letterVec.end(), compare);
+
+    int n = std::min(3, static_cast<int>(letterVec.size()));
+    for (int i = 0; i < n; ++i) {
+        std::cout << letterVec[i].letter << ":" << letterVec[i].count << std::endl;
+    }
+
+    return 0;
+}
+【描述】
+以二进制方式打开图片文件并读取该文件中的第 13（从1开始计数，后同）,49, 80 个字节处的值，求这3个二进制数按位异或的结果（16进制表示）。
+可以鼠标右键另存为下载图片文件：
+
+
+
+【输入】
+图片文件image.jpg。（该文件已经存在，无需自己创建）
+【输出】
+第 13（从1开始计数，后同）,49, 80个字节处3个二进制数按位异或的结果（16进制表示）。
+【输入示例】
+图片文件image.jpg。
+【输出示例】
+a9
+【提示】
+输出示例只是格式说明，并非正确答案。
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream inFile("image.jpg", ios::binary);
+    if (!inFile) {
+        cerr << "无法打开文件" << endl;
+        return 1;
+    }
+    // 移动到第13个字节（注意C++中索引从0开始，所以是12）
+    inFile.seekg(12, ios::beg);
+    char byte13;
+    inFile.read(&byte13, 1);
+    // 移动到第49个字节（索引48）
+    inFile.seekg(48, ios::beg);
+    char byte49;
+    inFile.read(&byte49, 1);
+    // 移动到第80个字节（索引79）
+    inFile.seekg(79, ios::beg);
+    char byte80;
+    inFile.read(&byte80, 1);
+    inFile.close();
+    // 按位异或操作
+    int result = static_cast<unsigned char>(byte13) ^ static_cast<unsigned char>(byte49) ^ static_cast<unsigned char>(byte80);
+    // 以16进制输出结果
+    cout << hex << static_cast<unsigned>(result) << endl;
+    return 0;
+}
+【描述】
+给定文件hours.txt，其中包含每个员工工作时间的记录。每一行表示一周的工作时间。每周有7天，所以每行最多有7个数字。规定每周从周一开始，文件中的每一行都是从周一的工作小时数开始，后面是周二，等等，周日的数字放在这一行的最后。每行中的数字可以少于7个，因为员工并不是每天都要工作。下面是文件hours.txt的内容：
+8 8 8 8 8
+8 4 8 4 8 4 4
+8 4 8 4 8
+3 0 0 8 6 4 4
+8 8
+0 0 8 8
+8 8 4 8 4
+编写一个程序从输入文件中读取数据，计算并报告每行和每列的总和。每行的总和表示该员工每周工作的小时数。每列的总和表示员工周一、周二等每天工作的累计小时数。最后输出总的小时数。针对上述文件hours.txt的输出结果见【输出示例】。
+【输入】
+文件hours.txt。（该文件已经存在，无需自己创建）
+注意：本地调试程序时，则要求自己预先建立好hours.txt文件。在Windows下，可以使用记事本。
+【输出】
+员工每周工作的小时数。
+员工周一、周二等每天工作的累计小时数。
+最后输出总的小时数。
+【输入示例】
+文件hours.txt。
+【输出示例】
+Total hours = 40
+Total hours = 40
+Total hours = 32
+Total hours = 25
+Total hours = 16
+Total hours = 16
+Total hours = 32
+
+Mon hours = 43
+Tue hours = 32
+Wed hours = 36
+Thu hours = 40
+Fri hours = 34
+Sat hours = 8
+Sun hours = 8
+Total hours = 201
+【提示】
+文件hours.txt中数据组数是不定的。
+
+（10分）
+我的答案：
+#include <iostream>
+#include <fstream>
+#include <sstream>
+
+using namespace std;
+
+int main() {
+    ifstream inFile("hours.txt");
+    if (!inFile) {
+        cerr << "无法打开文件" << endl;
+        return 1;
+    }
+
+    int daily_hours[7] = {0};
+    int total_hours = 0;
+    string line;
+
+    while (getline(inFile, line)) {
+        istringstream iss(line);
+        int num, row_total = 0;
+        int col = 0;
+        while (iss >> num) {
+            row_total += num;
+            if (col < 7) {
+                daily_hours[col] += num;
+            }
+            col++;
+        }
+        cout << "Total hours = " << row_total << endl;
+        total_hours += row_total;
+    }
+    inFile.close();
+
+    cout << "\nMon hours = " << daily_hours[0] << endl;
+    cout << "Tue hours = " << daily_hours[1] << endl;
+    cout << "Wed hours = " << daily_hours[2] << endl;
+    cout << "Thu hours = " << daily_hours[3] << endl;
+    cout << "Fri hours = " << daily_hours[4] << endl;
+    cout << "Sat hours = " << daily_hours[5] << endl;
+    cout << "Sun hours = " << daily_hours[6] << endl;
+    cout << "Total hours = " << total_hours << endl;
+
+    return 0;
+}

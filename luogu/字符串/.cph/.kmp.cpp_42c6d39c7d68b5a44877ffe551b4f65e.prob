@@ -1,0 +1,1 @@
+{"name":"Local: kmp","url":"d:\\code\\luogu\\字符串\\kmp.cpp","tests":[{"id":1742297715602,"input":"5\ni\nint\ninteger\ninterx\ninternet\n","output":"4"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\luogu\\字符串\\kmp.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: test","url":"/home/wujiapeng/c++/test.cpp","tests":[{"id":1756966607484,"input":"17 2 5 7\n6 12\n","output":"1"},{"id":1756969501075,"input":"38 1 6 6 \n20","output":"8"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/wujiapeng/c++/test.cpp","group":"local","local":true}

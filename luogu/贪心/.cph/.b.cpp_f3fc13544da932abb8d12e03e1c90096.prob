@@ -1,0 +1,1 @@
+{"name":"Local: b","url":"d:\\code\\luogu\\贪心\\b.cpp","tests":[{"id":1743508761959,"input":"3 3\n2 2 2","output":""},{"id":1743508769506,"input":"9 1\n1 6 1 2 4 7981 98124 8 1","output":""},{"id":1743508775858,"input":"5 9\n3 1 4 1 5","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\luogu\\贪心\\b.cpp","group":"local","local":true}

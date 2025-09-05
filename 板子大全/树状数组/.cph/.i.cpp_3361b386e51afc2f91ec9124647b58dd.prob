@@ -1,0 +1,1 @@
+{"name":"Local: i","url":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\树状数组\\i.cpp","tests":[{"id":1751369133139,"input":"5 2\n1 2 3 4 5\n1 2 4 1 2\n2 3\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\树状数组\\i.cpp","group":"local","local":true}

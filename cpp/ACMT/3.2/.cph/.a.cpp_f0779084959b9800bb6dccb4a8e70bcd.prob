@@ -1,0 +1,1 @@
+{"name":"Local: a","url":"d:\\code\\cpp\\ACMT\\3.2\\a.cpp","tests":[{"id":1740895444886,"input":"2 17\n...........\n---.#--.---\n...........\n---.---.---\n...........","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\cpp\\ACMT\\3.2\\a.cpp","group":"local","local":true}

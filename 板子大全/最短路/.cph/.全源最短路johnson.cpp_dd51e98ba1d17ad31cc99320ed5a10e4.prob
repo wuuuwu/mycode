@@ -1,0 +1,1 @@
+{"name":"Local: 全源最短路johnson","url":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\最短路\\全源最短路johnson.cpp","tests":[{"id":1751852832152,"input":"5 5\n1 2 4\n3 4 9\n3 4 -3\n4 5 3\n5 3 -2","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\最短路\\全源最短路johnson.cpp","group":"local","local":true}

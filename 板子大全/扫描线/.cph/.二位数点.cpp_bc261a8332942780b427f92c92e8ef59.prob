@@ -1,0 +1,1 @@
+{"name":"Local: 二位数点","url":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\扫描线\\二位数点.cpp","tests":[{"id":1751682956073,"input":"6 4\n1 1 4 5 1 4\n1 6 3\n1 6 4\n1 1 4\n1 5 4","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\扫描线\\二位数点.cpp","group":"local","local":true}

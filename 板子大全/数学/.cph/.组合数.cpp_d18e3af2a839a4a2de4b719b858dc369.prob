@@ -1,0 +1,1 @@
+{"name":"Local: 组合数","url":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\数学\\组合数.cpp","tests":[{"id":1753197004234,"input":"4\n2 100\n2 1000\n13 37\n2 1000000000000000000\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\数学\\组合数.cpp","group":"local","local":true}

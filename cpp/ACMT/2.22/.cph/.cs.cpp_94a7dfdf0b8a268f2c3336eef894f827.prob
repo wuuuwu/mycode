@@ -1,0 +1,1 @@
+{"name":"Local: cs","url":"d:\\code\\cpp\\ACMT\\2.22\\cs.cpp","tests":[{"id":1740210367313,"input":"4\n1 4 3 2\n\n","output":"yes\n1 2\n2 3\n2 3\n2 3\n"},{"id":1740210385499,"input":"3\n1 1 1\n","output":"no"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\cpp\\ACMT\\2.22\\cs.cpp","group":"local","local":true}

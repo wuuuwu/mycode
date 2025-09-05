@@ -1,0 +1,1 @@
+{"name":"Local: 2s","url":"d:\\code\\dodo\\.cph\\2s.cpp","tests":[{"id":1743147866864,"input":"0-670-82162-4","output":""},{"id":1743148011133,"input":"0-123-41562-4","output":""},{"id":1743151011835,"input":"sad\nfvewe\ndqeqxa\nasd \nssda","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\code\\dodo\\.cph\\2s.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: a","url":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\博弈论\\a.cpp","tests":[{"id":1752458283946,"input":"2\n5 6\n0\n","output":""},{"id":1752458764997,"input":"3\n5 7 9\n0\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\wujiapeng\\Desktop\\code\\板子大全\\博弈论\\a.cpp","group":"local","local":true}

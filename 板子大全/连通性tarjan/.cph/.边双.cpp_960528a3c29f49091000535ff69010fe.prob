@@ -1,0 +1,1 @@
+{"name":"Local: 边双","url":"/home/wujiapeng/c++/板子大全/连通性tarjan/边双.cpp","tests":[{"id":1756881787150,"input":"4 3\n0 1\n1 2\n2 0\n","output":"1"},{"id":1756881792584,"input":"4 2\n0 1\n1 2\n","output":"3"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/wujiapeng/c++/板子大全/连通性tarjan/边双.cpp","group":"local","local":true}
